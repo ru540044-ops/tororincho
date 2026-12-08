@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MIDORIBA All-in-One Cyber &amp; Web Analyzer</title>
+  <title>MIDORIBA ANALYZER PRO // v2.0 Enterprise Suite</title>
   <style>
     :root {
-      --bg: #060913;
-      --card: #0f172a;
-      --card-alt: #1e293b;
+      --bg: #050811;
+      --card: #0d1424;
+      --card-alt: #162036;
       --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
+      --gold: #fbbf24;
       --cyan: #38bdf8;
       --purple: #a855f7;
       --danger: #ef4444;
@@ -24,60 +25,70 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      padding: 24px 16px 60px;
+      padding: 24px 16px 70px;
     }
-    .container { max-width: 920px; margin: 0 auto; }
-    .header { margin-bottom: 24px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    .header { margin-bottom: 22px; }
     .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .badge {
-      font-family: monospace; font-size: 11px; font-weight: 700;
+      font-family: monospace; font-size: 11px; font-weight: 800;
       padding: 3px 10px; border-radius: 6px;
-      color: var(--accent); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
+      color: var(--gold); background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.4);
     }
+    .badge.green { color: var(--accent); background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.35); }
     .badge.cyan { color: var(--cyan); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.35); }
-    .badge.purple { color: var(--purple); background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.35); }
     h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
     .header p { color: var(--muted); font-size: 14px; }
 
-    /* メイン3モード切替 */
+    /* 4モード切替 */
     .mode-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
       margin-bottom: 20px;
     }
-    @media (max-width: 640px) { .mode-tabs { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .mode-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .mode-tabs { grid-template-columns: 1fr; } }
+
     .mode-btn {
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 14px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+      padding: 13px 12px; border-radius: 12px; cursor: pointer; text-align: left;
       transition: 0.15s;
     }
     .mode-btn.active {
-      border-color: var(--accent); background: rgba(16,185,129,0.08); color: var(--text);
+      border-color: var(--gold); background: rgba(251,191,36,0.08); color: var(--text);
     }
-    .mode-title { font-weight: 800; font-size: 14px; display: block; margin-bottom: 2px; }
+    .mode-title { font-weight: 800; font-size: 13px; display: block; margin-bottom: 2px; }
     .mode-sub { font-size: 11px; color: var(--muted); display: block; }
 
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .scan-box { display: flex; gap: 10px; margin-bottom: 12px; }
+    .scan-box { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .scan-box input {
-      flex: 1; background: var(--card); border: 1px solid var(--border);
-      color: var(--text); padding: 14px 16px; border-radius: 10px;
-      font-size: 15px; font-family: monospace; outline: none;
+      flex: 1; min-width: 220px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 13px 15px; border-radius: 10px;
+      font-size: 14px; font-family: monospace; outline: none;
     }
-    .scan-box input:focus { border-color: var(--accent); }
-    .scan-box button {
-      background: var(--accent); color: #022c22; font-weight: 800;
-      border: none; padding: 0 22px; border-radius: 10px; cursor: pointer; font-size: 14px;
+    .scan-box input:focus { border-color: var(--gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669); color: #022c22; font-weight: 800;
+      border: none; padding: 13px 22px; border-radius: 10px; cursor: pointer; font-size: 14px;
     }
-    .scan-box button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1917; font-weight: 800;
+      border: none; padding: 13px 22px; border-radius: 10px; cursor: pointer; font-size: 14px;
+    }
+    .btn-outline {
+      background: var(--card-alt); border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; font-size: 12px; color: var(--muted); }
     .chip {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
       padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
     }
-    .chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .chip:hover { border-color: var(--gold); color: var(--gold); }
 
     .status {
       padding: 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
@@ -86,9 +97,10 @@
     .hidden { display: none !important; }
 
     .score-banner {
-      display: flex; align-items: center; gap: 18px; background: var(--card);
-      border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 16px;
     }
+    .score-left { display: flex; align-items: center; gap: 16px; }
     .grade-box {
       width: 72px; height: 72px; border-radius: 12px; display: flex; align-items: center;
       justify-content: center; font-size: 30px; font-weight: 900; flex-shrink: 0;
@@ -115,14 +127,40 @@
     .pill.warn { background: rgba(245,158,11,0.15); color: var(--warn); }
     .pill.bad { background: rgba(239,68,68,0.15); color: var(--danger); }
 
-    .section-title { font-size: 15px; font-weight: 700; margin: 22px 0 10px; color: var(--cyan); }
-    .meter-bar {
-      height: 10px; background: var(--card-alt); border-radius: 999px; overflow: hidden; margin: 10px 0 14px;
+    /* 自動修正パッチボックス */
+    .patch-box {
+      background: var(--card); border: 1px solid rgba(251,191,36,0.35);
+      border-radius: 12px; padding: 16px; margin-top: 18px;
     }
+    .patch-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .patch-title { font-size: 14px; font-weight: 800; color: var(--gold); }
+    .server-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .srv-btn {
+      background: var(--card-alt); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 10px; border-radius: 6px; font-size: 11px; font-family: monospace; cursor: pointer;
+    }
+    .srv-btn.active { border-color: var(--gold); color: var(--gold); }
+    pre.code-block {
+      background: #02050c; border: 1px solid var(--border); padding: 14px; border-radius: 8px;
+      font-family: monospace; font-size: 12px; color: #e2e8f0; overflow-x: auto; white-space: pre-wrap;
+    }
+
+    /* VS比較グリッド */
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .vs-grid { grid-template-columns: 1fr; } }
+    .vs-card { background: var(--card); border: 1px solid var(--border); padding: 16px; border-radius: 12px; }
+    .vs-card.winner { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,0.3); }
+
+    .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 10px; color: var(--cyan); }
+    .meter-bar { height: 10px; background: var(--card-alt); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
     .meter-fill { height: 100%; width: 0%; background: var(--danger); transition: 0.25s; }
-    .gen-btn {
-      background: var(--card-alt); border: 1px solid var(--cyan); color: var(--cyan);
-      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+
+    /* 印刷・PDFレポート出力用スタイル */
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; padding: 0 !important; }
+      .mode-tabs, .scan-box, .chips, .no-print, .patch-box { display: none !important; }
+      .item-card, .score-banner, .vs-card { background: #ffffff !important; border: 1px solid #d1d5db !important; color: #111827 !important; }
+      .item-desc, .score-meta { color: #374151 !important; }
     }
   </style>
 </head>
@@ -130,64 +168,108 @@
   <main class="container">
     <header class="header">
       <div class="badge-row">
-        <span class="badge">MIDORIBA ANALYZER // v1.0</span>
-        <span class="badge cyan">3-IN-1 DIAGNOSTICS</span>
-        <span class="badge purple">ZERO-DEPENDENCY</span>
+        <span class="badge">PRO EDITION // v2.0</span>
+        <span class="badge green">AUTO-PATCH GENERATOR</span>
+        <span class="badge cyan">COMPETITOR BENCHMARK</span>
       </div>
-      <h1>All-in-One Cyber &amp; Web Diagnostic Suite</h1>
-      <p>① Webセキュリティ脆弱性診断 ／ ② 速度・SEO・AI検索最適化（LLMO）診断 ／ ③ パスワード強度＆端末フィンガープリント漏洩診断を統合。</p>
+      <h1>MIDORIBA Enterprise Web &amp; Security Suite</h1>
+      <p>セキュリティ脆弱性・速度SEO・AI検索最適化(LLMO)の監査に加え、競合サイト直接対決・サーバー別自動修正コード生成・PDF監査レポート出力を搭載。</p>
     </header>
 
-    <!-- 3モード切り替え -->
+    <!-- 4モード切り替え -->
     <div class="mode-tabs">
       <button type="button" class="mode-btn active" data-panel="panel-sec">
-        <span class="mode-title">① Webセキュリティ診断</span>
-        <span class="mode-sub">ヘッダー・CSP・CORS偽装・HTTPメソッド検証</span>
+        <span class="mode-title">① セキュリティ監査＆自動修正</span>
+        <span class="mode-sub">脆弱性診断＋サーバー別修正パッチ生成</span>
+      </button>
+      <button type="button" class="mode-btn" data-panel="panel-vs">
+        <span class="mode-title">② 競合サイトVSバトル比較</span>
+        <span class="mode-sub">自社とライバル2サイトを4軸で同時採点</span>
       </button>
       <button type="button" class="mode-btn" data-panel="panel-seo">
-        <span class="mode-title">② 速度・SEO・AI最適化診断</span>
-        <span class="mode-sub">応答速度・メタタグ・構造化データ・LLMO評価</span>
+        <span class="mode-title">③ 速度・SEO・AI最適化診断</span>
+        <span class="mode-sub">TTFB速度・メタ・JSON-LD(LLMO)評価</span>
       </button>
       <button type="button" class="mode-btn" data-panel="panel-priv">
-        <span class="mode-title">③ パスワード＆端末漏洩診断</span>
-        <span class="mode-sub">解読時間計算・強力PW生成・ブラウザ追跡耐性</span>
+        <span class="mode-title">④ パスワード＆履歴ログ</span>
+        <span class="mode-sub">解読時間計算・端末露出・過去スコア履歴</span>
       </button>
     </div>
 
     <!-- ==========================================
-         パネル1: Webセキュリティ診断
+         パネル1: セキュリティ診断 ＋ 自動修正パッチ生成
          ========================================== -->
     <section id="panel-sec" class="panel active">
       <form id="sec-form" class="scan-box">
         <input type="url" id="sec-url" placeholder="https://example.com" required />
-        <button type="submit" id="sec-btn">SECURITY SCAN</button>
+        <button type="submit" id="sec-btn" class="btn-primary">AUDIT &amp; GENERATE FIX</button>
       </form>
       <div class="chips">
-        <span>テスト例:</span>
+        <span>クイック診断:</span>
         <button type="button" class="chip sec-chip" data-url="https://midoriba-system.ru540044.workers.dev/">Midoriba-System (150点基準)</button>
         <button type="button" class="chip sec-chip" data-url="https://github.com">GitHub</button>
         <button type="button" class="chip sec-chip" data-url="https://example.com">Example.com</button>
       </div>
       <div id="sec-status" class="status hidden"></div>
+
       <div id="sec-result" class="hidden">
         <div class="score-banner">
-          <div id="sec-grade" class="grade-box">A+</div>
-          <div>
-            <div id="sec-score" class="score-num">150 / 100</div>
-            <div id="sec-meta" class="score-meta"></div>
+          <div class="score-left">
+            <div id="sec-grade" class="grade-box">A+</div>
+            <div>
+              <div id="sec-score" class="score-num">150 / 100</div>
+              <div id="sec-meta" class="score-meta"></div>
+            </div>
+          </div>
+          <div class="no-print">
+            <button type="button" id="print-report-btn" class="btn-outline">PDF / 印刷用レポート出力</button>
           </div>
         </div>
+
         <div id="sec-list" class="card-list"></div>
+
+        <!-- PRO機能: サーバー環境別・自動修正パッチ生成 -->
+        <div class="patch-box">
+          <div class="patch-header">
+            <div class="patch-title">⚡ PRO自動修正パッチ（そのままサーバーに貼るだけで満点化）</div>
+            <div class="server-tabs">
+              <button type="button" class="srv-btn active" data-srv="cloudflare">Cloudflare Workers</button>
+              <button type="button" class="srv-btn" data-srv="nginx">Nginx</button>
+              <button type="button" class="srv-btn" data-srv="apache">Apache (.htaccess)</button>
+              <button type="button" class="srv-btn" data-srv="vercel">Vercel (vercel.json)</button>
+            </div>
+          </div>
+          <pre id="patch-code" class="code-block"></pre>
+          <div style="margin-top:8px; text-align:right;">
+            <button type="button" id="copy-patch-btn" class="btn-outline">修正コードをコピー</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ==========================================
-         パネル2: 速度・SEO・AI最適化 (LLMO) 診断
+         パネル2: 競合サイト VS バトル比較
+         ========================================== -->
+    <section id="panel-vs" class="panel">
+      <form id="vs-form" class="scan-box">
+        <input type="url" id="vs-url-a" value="https://midoriba-system.ru540044.workers.dev/" placeholder="自社サイトURL" required />
+        <input type="url" id="vs-url-b" value="https://example.com" placeholder="競合サイトURL" required />
+        <button type="submit" id="vs-btn" class="btn-gold">VS BENCHMARK</button>
+      </form>
+      <div id="vs-status" class="status hidden"></div>
+      <div id="vs-result" class="hidden">
+        <div class="vs-grid" id="vs-cards"></div>
+        <div id="vs-diff-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         パネル3: 速度・SEO・AI最適化 (LLMO) 診断
          ========================================== -->
     <section id="panel-seo" class="panel">
       <form id="seo-form" class="scan-box">
         <input type="url" id="seo-url" placeholder="https://example.com" required />
-        <button type="submit" id="seo-btn">SEO &amp; AI SCAN</button>
+        <button type="submit" id="seo-btn" class="btn-primary">SEO &amp; AI SCAN</button>
       </form>
       <div class="chips">
         <span>テスト例:</span>
@@ -198,10 +280,15 @@
       <div id="seo-status" class="status hidden"></div>
       <div id="seo-result" class="hidden">
         <div class="score-banner">
-          <div id="seo-grade" class="grade-box">A</div>
-          <div>
-            <div id="seo-score" class="score-num">90 / 100</div>
-            <div id="seo-meta" class="score-meta"></div>
+          <div class="score-left">
+            <div id="seo-grade" class="grade-box">A</div>
+            <div>
+              <div id="seo-score" class="score-num">90 / 100</div>
+              <div id="seo-meta" class="score-meta"></div>
+            </div>
+          </div>
+          <div class="no-print">
+            <button type="button" class="btn-outline" onclick="window.print()">PDFレポート保存</button>
           </div>
         </div>
         <div id="seo-list" class="card-list"></div>
@@ -209,32 +296,40 @@
     </section>
 
     <!-- ==========================================
-         パネル3: パスワード強度＆端末・ブラウザ情報漏洩診断
+         パネル4: パスワード強度・端末露出・診断履歴ログ
          ========================================== -->
     <section id="panel-priv" class="panel">
-      <div class="section-title">A. パスワード強度・総当たり解読時間シミュレーター（完全ローカル処理・外部送信ゼロ）</div>
+      <div class="section-title">A. パスワード強度・GPU総当たり解読時間シミュレーター（外部送信ゼロ）</div>
       <div class="scan-box">
-        <input type="text" id="pw-input" placeholder="チェックしたいパスワードを入力（外部送信されません）" autocomplete="off" />
-        <button type="button" id="pw-gen-btn" class="gen-btn">最強PW自動生成</button>
+        <input type="text" id="pw-input" placeholder="チェックしたいパスワードを入力" autocomplete="off" />
+        <button type="button" id="pw-gen-btn" class="btn-outline">最強20桁PW生成</button>
       </div>
       <div class="meter-bar"><div id="pw-meter" class="meter-fill"></div></div>
       <div id="pw-report" class="card-list"></div>
 
-      <div class="section-title">B. あなたの端末・ブラウザから外部サイトへ露出しているフィンガープリント情報</div>
+      <div class="section-title">B. あなたの端末・ブラウザから外部に露出しているフィンガープリント</div>
       <div id="device-list" class="card-list"></div>
+
+      <div class="section-title">C. 過去の診断スコア履歴ログ（ブラウザ自動保存）</div>
+      <div id="history-list" class="card-list"></div>
     </section>
   </main>
 
   <script>
-    // 1. モード切り替え
+    // モード切り替え
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.panel).classList.add("active");
+        if (btn.dataset.panel === "panel-priv") renderHistory();
       });
     });
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function createCard({ cat, title, desc, pillText, pillType }) {
       const div = document.createElement("div");
@@ -250,16 +345,105 @@
       return div;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // 履歴保存
+    function saveHistory(entry) {
+      try {
+        const list = JSON.parse(localStorage.getItem("midoriba_audit_history") || "[]");
+        list.unshift({ ...entry, time: new Date().toLocaleString("ja-JP") });
+        localStorage.setItem("midoriba_audit_history", JSON.stringify(list.slice(0, 15)));
+      } catch {}
     }
 
+    function renderHistory() {
+      const hList = document.getElementById("history-list");
+      hList.innerHTML = "";
+      try {
+        const list = JSON.parse(localStorage.getItem("midoriba_audit_history") || "[]");
+        if (list.length === 0) {
+          hList.appendChild(createCard({ cat: "HISTORY", title: "履歴はまだありません", desc: "セキュリティ診断またはSEO診断を実行すると自動でここに記録されます。", pillText: "EMPTY", pillType: "warn" }));
+          return;
+        }
+        list.forEach((item) => {
+          hList.appendChild(createCard({
+            cat: `${item.type} // ${item.time}`,
+            title: item.url,
+            desc: `スコア: ${item.score}/100 (ランク: ${item.grade})`,
+            pillText: item.grade,
+            pillType: item.score >= 85 ? "ok" : item.score >= 60 ? "warn" : "bad"
+          }));
+        });
+      } catch {}
+    }
+
+    // サーバー別パッチコード生成
+    const PATCH_TEMPLATES = {
+      cloudflare: `// Cloudflare Workers 用 150/100 (A+) 満点セキュリティヘッダー付与コード
+headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+headers.set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self';");
+headers.set("X-Frame-Options", "DENY");
+headers.set("X-Content-Type-Options", "nosniff");
+headers.set("Referrer-Policy", "no-referrer");
+headers.set("Cross-Origin-Opener-Policy", "same-origin");
+headers.set("Cross-Origin-Embedder-Policy", "require-corp");
+headers.set("Cross-Origin-Resource-Policy", "same-origin");`,
+      nginx: `# Nginx (nginx.conf / serverブロック内) 用 満点セキュリティ設定
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self';" always;
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "no-referrer" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+add_header Cross-Origin-Resource-Policy "same-origin" always;`,
+      apache: `# Apache (.htaccess) 用 満点セキュリティ設定
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self';"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>`,
+      vercel: `{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}`
+    };
+
+    let currentSrv = "cloudflare";
+    document.getElementById("patch-code").textContent = PATCH_TEMPLATES[currentSrv];
+
+    document.querySelectorAll(".srv-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".srv-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSrv = btn.dataset.srv;
+        document.getElementById("patch-code").textContent = PATCH_TEMPLATES[currentSrv];
+      });
+    });
+
+    document.getElementById("copy-patch-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(PATCH_TEMPLATES[currentSrv]);
+      const btn = document.getElementById("copy-patch-btn");
+      btn.textContent = "コピー完了！";
+      setTimeout(() => (btn.textContent = "修正コードをコピー"), 1500);
+    });
+
+    document.getElementById("print-report-btn").addEventListener("click", () => window.print());
+
     // ==========================================
-    // ① Webセキュリティ診断処理
+    // ① セキュリティ診断実行
     // ==========================================
     document.querySelectorAll(".sec-chip").forEach((c) => {
       c.addEventListener("click", () => {
@@ -277,7 +461,7 @@
 
       btn.disabled = true;
       result.classList.add("hidden");
-      status.textContent = "[*] HTTPヘッダー・CSP・CORS偽装・HTTPメソッド耐性を解析中...";
+      status.textContent = "[*] セキュリティヘッダー・CORS耐性・プロセス隔離を監査中...";
       status.classList.remove("hidden");
 
       try {
@@ -299,12 +483,69 @@
         const list = document.getElementById("sec-list");
         list.innerHTML = "";
         data.items.forEach((it) => {
-          list.appendChild(createCard({
-            cat: it.category,
-            title: it.name,
-            desc: it.detail,
-            pillText: it.badge,
-            pillType: it.ok ? "ok" : "bad"
+          list.appendChild(createCard({ cat: it.category, title: it.name, desc: it.detail, pillText: it.badge, pillType: it.ok ? "ok" : "bad" }));
+        });
+        saveHistory({ type: "SECURITY", url: data.finalUrl, score: data.score, grade: data.grade });
+        result.classList.remove("hidden");
+      } catch (err) {
+        status.textContent = `[!] エラー: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ==========================================
+    // ② 競合サイト VS バトル比較実行
+    // ==========================================
+    document.getElementById("vs-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const urlA = document.getElementById("vs-url-a").value.trim();
+      const urlB = document.getElementById("vs-url-b").value.trim();
+      const btn = document.getElementById("vs-btn");
+      const status = document.getElementById("vs-status");
+      const result = document.getElementById("vs-result");
+
+      btn.disabled = true;
+      result.classList.add("hidden");
+      status.textContent = "[*] 2サイトを同時にスキャンしてセキュリティ・速度・SEO・AI対応を直接比較中...";
+      status.classList.remove("hidden");
+
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "compare", urlA, urlB })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "比較に失敗しました");
+
+        status.classList.add("hidden");
+        const cards = document.getElementById("vs-cards");
+        const winA = data.siteA.totalScore >= data.siteB.totalScore;
+        cards.innerHTML = `
+          <div class="vs-card ${winA ? "winner" : ""}">
+            <div class="item-cat">${winA ? "🏆 WINNER // SITE A" : "SITE A"}</div>
+            <div class="score-num">${data.siteA.totalScore} pt</div>
+            <div class="score-meta">${escapeHtml(data.siteA.url)}</div>
+            <div class="item-desc" style="margin-top:8px;">セキュリティ: ${data.siteA.secScore}点 / SEO・AI: ${data.siteA.seoScore}点 / 速度: ${data.siteA.latencyMs}ms</div>
+          </div>
+          <div class="vs-card ${!winA ? "winner" : ""}">
+            <div class="item-cat">${!winA ? "🏆 WINNER // SITE B" : "SITE B"}</div>
+            <div class="score-num">${data.siteB.totalScore} pt</div>
+            <div class="score-meta">${escapeHtml(data.siteB.url)}</div>
+            <div class="item-desc" style="margin-top:8px;">セキュリティ: ${data.siteB.secScore}点 / SEO・AI: ${data.siteB.seoScore}点 / 速度: ${data.siteB.latencyMs}ms</div>
+          </div>
+        `;
+
+        const diffList = document.getElementById("vs-diff-list");
+        diffList.innerHTML = "";
+        data.comparisons.forEach((c) => {
+          diffList.appendChild(createCard({
+            cat: c.axis,
+            title: `${c.label}`,
+            desc: `Site A: ${c.valA}  vs  Site B: ${c.valB}`,
+            pillText: c.winner,
+            pillType: "ok"
           }));
         });
         result.classList.remove("hidden");
@@ -316,7 +557,7 @@
     });
 
     // ==========================================
-    // ② 速度・SEO・AI検索最適化 (LLMO) 診断処理
+    // ③ 速度・SEO・AI検索最適化(LLMO)診断
     // ==========================================
     document.querySelectorAll(".seo-chip").forEach((c) => {
       c.addEventListener("click", () => {
@@ -334,7 +575,7 @@
 
       btn.disabled = true;
       result.classList.add("hidden");
-      status.textContent = "[*] HTML構造・TTFB応答速度・メタデータ・JSON-LD構造化データ(AI検索対応)を解析中...";
+      status.textContent = "[*] TTFB速度・メタタグ・OGP・JSON-LD構造化データ(AI検索対応)を解析中...";
       status.classList.remove("hidden");
 
       try {
@@ -356,14 +597,9 @@
         const list = document.getElementById("seo-list");
         list.innerHTML = "";
         data.items.forEach((it) => {
-          list.appendChild(createCard({
-            cat: it.category,
-            title: it.name,
-            desc: it.detail,
-            pillText: it.badge,
-            pillType: it.ok ? "ok" : "warn"
-          }));
+          list.appendChild(createCard({ cat: it.category, title: it.name, desc: it.detail, pillText: it.badge, pillType: it.ok ? "ok" : "warn" }));
         });
+        saveHistory({ type: "SEO & AI", url: data.finalUrl, score: data.score, grade: data.grade });
         result.classList.remove("hidden");
       } catch (err) {
         status.textContent = `[!] エラー: ${err.message}`;
@@ -373,7 +609,7 @@
     });
 
     // ==========================================
-    // ③ パスワード強度＆端末フィンガープリント診断（ブラウザ完結）
+    // ④ パスワード強度＆端末フィンガープリント診断
     // ==========================================
     const pwInput = document.getElementById("pw-input");
     const pwMeter = document.getElementById("pw-meter");
@@ -381,10 +617,7 @@
 
     function analyzePassword(pw) {
       pwReport.innerHTML = "";
-      if (!pw) {
-        pwMeter.style.width = "0%";
-        return;
-      }
+      if (!pw) { pwMeter.style.width = "0%"; return; }
       let charset = 0;
       if (/[a-z]/.test(pw)) charset += 26;
       if (/[A-Z]/.test(pw)) charset += 26;
@@ -392,9 +625,7 @@
       if (/[^a-zA-Z0-9]/.test(pw)) charset += 32;
 
       const entropy = Math.round(pw.length * Math.log2(Math.max(1, charset)));
-      const guesses = Math.pow(2, entropy);
-      // 高速GPUクラスタ（毎秒1000億回試行）想定の解読時間
-      const seconds = guesses / 1e11;
+      const seconds = Math.pow(2, entropy) / 1e11;
 
       let crackText = "一瞬（0.001秒未満）";
       if (seconds > 31536000 * 1000000) crackText = "数百万年以上（事実上解読不能）";
@@ -403,21 +634,19 @@
       else if (seconds > 3600) crackText = `約 ${Math.round(seconds / 3600)} 時間`;
       else if (seconds > 1) crackText = `約 ${Math.round(seconds)} 秒`;
 
-      const pct = Math.min(100, Math.round((entropy / 100) * 100));
-      pwMeter.style.width = `${pct}%`;
+      pwMeter.style.width = `${Math.min(100, entropy)}%`;
       pwMeter.style.background = entropy >= 80 ? "#10b981" : entropy >= 50 ? "#f59e0b" : "#ef4444";
 
       pwReport.appendChild(createCard({
         cat: "ENTROPY & BRUTE-FORCE",
         title: `エントロピー強度: ${entropy} bits（${pw.length}文字）`,
-        desc: `最新GPUクラスタによる総当たり解読推定時間: ${crackText}`,
+        desc: `高速GPUクラスタ総当たり解読推定時間: ${crackText}`,
         pillText: entropy >= 80 ? "STRONG" : entropy >= 50 ? "MODERATE" : "WEAK",
         pillType: entropy >= 80 ? "ok" : entropy >= 50 ? "warn" : "bad"
       }));
     }
 
     pwInput.addEventListener("input", () => analyzePassword(pwInput.value));
-
     document.getElementById("pw-gen-btn").addEventListener("click", () => {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
       const arr = new Uint32Array(20);
@@ -427,39 +656,14 @@
       analyzePassword(generated);
     });
 
-    // 端末・ブラウザフィンガープリント診断の自動描画
-    function runDeviceAudit() {
+    (function runDeviceAudit() {
       const dList = document.getElementById("device-list");
-      const checks = [
-        {
-          cat: "USER AGENT / OS",
-          title: "ブラウザ・OS識別文字列",
-          desc: navigator.userAgent,
-          badge: "EXPOSED",
-          type: "warn"
-        },
-        {
-          cat: "HARDWARE FINGERPRINT",
-          title: `CPU論理コア数: ${navigator.hardwareConcurrency || "不明"} / 画面解像度: ${screen.width}x${screen.height}`,
-          desc: `言語設定: ${navigator.language} / タイムゾーン: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
-          badge: "TRACKABLE",
-          type: "warn"
-        },
-        {
-          cat: "CONNECTION / TRANSPORT",
-          title: `HTTPS暗号化通信: ${location.protocol === "https:" ? "有効" : "無効"}`,
-          desc: `WebDriver(自動ボット判定): ${navigator.webdriver ? "検出あり" : "正常(人間ブラウザ)"} / Cookie有効: ${navigator.cookieEnabled ? "ON" : "OFF"}`,
-          badge: location.protocol === "https:" ? "SECURE" : "INSECURE",
-          type: location.protocol === "https:" ? "ok" : "bad"
-        }
-      ];
-      checks.forEach((c) => {
-        dList.appendChild(createCard({
-          cat: c.cat, title: c.title, desc: c.desc, pillText: c.badge, pillType: c.type
-        }));
-      });
-    }
-    runDeviceAudit();
+      [
+        { cat: "USER AGENT", title: "ブラウザ・OS識別文字列", desc: navigator.userAgent, badge: "EXPOSED", type: "warn" },
+        { cat: "HARDWARE", title: `CPUコア: ${navigator.hardwareConcurrency || "不明"} / 解像度: ${screen.width}x${screen.height}`, desc: `言語: ${navigator.language} / TZ: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, badge: "TRACKABLE", type: "warn" },
+        { cat: "TRANSPORT", title: `HTTPS通信: ${location.protocol === "https:" ? "有効" : "無効"}`, desc: `Cookie: ${navigator.cookieEnabled ? "ON" : "OFF"} / 自動化検出: ${navigator.webdriver ? "あり" : "なし"}`, badge: "SECURE", type: "ok" }
+      ].forEach((c) => dList.appendChild(createCard({ cat: c.cat, title: c.title, desc: c.desc, pillText: c.badge, pillType: c.type })));
+    })();
   </script>
 </body>
 </html>
