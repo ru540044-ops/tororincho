@@ -205,7 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadingBox = document.getElementById("loadingBox");
   const resultSection = document.getElementById("resultSection");
 
-  // タブ切り替え
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-tab");
@@ -217,14 +216,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 診断開始
   scanBtn.addEventListener("click", () => {
     const val = urlInput.value.trim();
     if (!val) return alert("診断するURLを入力してください");
     runAudit(val);
   });
 
-  // サンプルURLボタン
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const preset = btn.getAttribute("data-preset");
@@ -233,7 +230,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // コピーボタン
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const el = document.getElementById(btn.getAttribute("data-copy"));
@@ -245,10 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // PDFレポート印刷
   document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-  // パスワード暗号化生成
   document.getElementById("genPassBtn").addEventListener("click", () => {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
     const arr = new Uint32Array(28);
